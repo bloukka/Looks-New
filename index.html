@@ -775,7 +775,7 @@
                             </button>
                         </div>
                         <p class="text-[11px] text-charcoal-muted mt-2">
-                            Un supplément éventuel de 10 € peut s'appliquer selon l'état du véhicule. Merci d'envoyer une photo par mail ou SMS : vous serez prévenu avant la confirmation du rendez-vous.
+                            Un supplément éventuel de 10 € peut s'appliquer selon l'état du véhicule. Merci d'envoyer une photo par mail : vous serez prévenu avant la confirmation du rendez-vous.
                         </p>
                     </div>
 
@@ -824,12 +824,20 @@
                             <input type="text" id="client-car" required placeholder="Peugeot 308, Clio, Golf..." class="form-input w-full px-3.5 py-2.5 rounded-lg text-sm">
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-charcoal mb-1.5">Date / Créneau souhaité</label>
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-surface-alt border border-surface-border">
-                                <p class="text-xs text-charcoal-muted leading-relaxed">
-                                    Choisissez directement un créneau disponible dans l'agenda Google en temps réel.
-                                </p>
-                                <div class="shrink-0 gcal-btn-wrap">
+                            <label class="block text-xs font-semibold text-charcoal mb-1.5">Date / Créneau souhaité *</label>
+                            <div id="gcal-box" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-surface-alt border border-surface-border transition-colors">
+                                <div>
+                                    <p class="text-xs text-charcoal-muted leading-relaxed">
+                                        Choisissez directement un créneau disponible dans l'agenda Google en temps réel.
+                                    </p>
+                                    <p id="gcal-error" class="hidden text-xs font-semibold text-action-red mt-1.5">
+                                        Veuillez d'abord ouvrir l'agenda Google et choisir votre créneau pour valider la demande.
+                                    </p>
+                                    <p id="gcal-ok" class="hidden text-xs font-semibold text-action-greenDark mt-1.5">
+                                        ✓ Agenda ouvert — pensez à finaliser votre créneau puis validez votre demande.
+                                    </p>
+                                </div>
+                                <div class="shrink-0 gcal-btn-wrap" id="gcal-btn-container">
                                     <!-- Début de la planification des rendez-vous dans Google Agenda -->
                                     <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
                                     <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
@@ -856,13 +864,10 @@
                         </div>
                     </div>
 
-                    <!-- Boutons d'envoi -->
-                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                        <button type="submit" id="submit-btn" class="btn-press flex-1 py-3.5 px-6 rounded-lg border-[1.5px] border-action-greenBorder bg-action-greenBg text-action-greenDark text-sm font-semibold hover:bg-action-green hover:text-white hover:border-action-green shadow-sm">
-                            Valider ma demande (E-mail)
-                        </button>
-                        <button type="button" id="sms-btn" class="btn-press flex-1 sm:flex-none py-3.5 px-6 rounded-lg bg-white border-[1.5px] border-charcoal text-charcoal text-sm font-semibold hover:bg-surface-alt">
-                            Envoyer par SMS
+                    <!-- Bouton d'envoi -->
+                    <div class="pt-1">
+                        <button type="submit" id="submit-btn" class="btn-press w-full py-3.5 px-6 rounded-lg border-[1.5px] border-action-greenBorder bg-action-greenBg text-action-greenDark text-sm font-semibold hover:bg-action-green hover:text-white hover:border-action-green shadow-sm">
+                            Valider ma demande
                         </button>
                     </div>
                 </form>
@@ -889,8 +894,6 @@
                     Lavage automobile à domicile — Sud-est de Toulouse
                 </p>
                 <p class="text-sm text-white">
-                    <a href="tel:0667078182" class="hover:text-brand-yellow hover:underline font-semibold transition-colors">06 67 07 81 82</a>
-                    <span class="text-white/30 mx-2">•</span>
                     <a href="mailto:looksnew.pro@gmail.com" class="hover:text-brand-yellow hover:underline text-white transition-colors">looksnew.pro@gmail.com</a>
                 </p>
             </div>
@@ -962,7 +965,8 @@
         const state = {
             size: 'moyenne',
             pack: 'clean',
-            supplements: []
+            supplements: [],
+            slotClicked: false
         };
 
         const SUPPLEMENT_LABELS = {
@@ -1109,30 +1113,31 @@
                 });
             });
 
-            // Gestion de la modale de confirmation
-            const modal = document.getElementById('confirm-modal');
-            const openModal = () => {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => modal.classList.add('is-open'));
+            // Sélection créneau Google Agenda (obligatoire avant validation)
+            const gcalContainer = document.getElementById('gcal-btn-container');
+            const gcalBox = document.getElementById('gcal-box');
+            const gcalError = document.getElementById('gcal-error');
+            const gcalOk = document.getElementById('gcal-ok');
+            if (gcalContainer) {
+                gcalContainer.addEventListener('click', () => {
+                    state.slotClicked = true;
+                    gcalError.classList.add('hidden');
+                    gcalOk.classList.remove('hidden');
+                    gcalBox.classList.remove('border-action-red', 'bg-action-redBg');
+                    gcalBox.classList.add('border-action-greenBorder', 'bg-action-greenBg');
                 });
-            };
-            const closeModal = () => {
-                modal.classList.remove('is-open');
-                setTimeout(() => {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
-                }, 260);
-            };
-            document.getElementById('close-modal').addEventListener('click', closeModal);
-            document.getElementById('close-modal-btn').addEventListener('click', closeModal);
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal();
-            });
+            }
 
             document.getElementById('booking-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
+
+                if (!state.slotClicked) {
+                    gcalError.classList.remove('hidden');
+                    gcalBox.classList.add('border-action-red', 'bg-action-redBg');
+                    gcalBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
                 const submitBtn = document.getElementById('submit-btn');
                 const originalLabel = submitBtn.textContent;
                 const text = buildMessage();
@@ -1176,6 +1181,10 @@
                         document.getElementById('modal-recap-text').textContent = text;
                         document.getElementById('booking-form').reset();
                         state.supplements = [];
+                        state.slotClicked = false;
+                        gcalOk.classList.add('hidden');
+                        gcalError.classList.add('hidden');
+                        gcalBox.classList.remove('border-action-greenBorder', 'bg-action-greenBg', 'border-action-red', 'bg-action-redBg');
                         updateUI(false);
                         openModal();
                     } else {
@@ -1192,15 +1201,6 @@
                     submitBtn.disabled = false;
                     submitBtn.textContent = originalLabel;
                 }
-            });
-
-            document.getElementById('sms-btn').addEventListener('click', () => {
-                const form = document.getElementById('booking-form');
-                if (!form.checkValidity()) {
-                    form.reportValidity();
-                    return;
-                }
-                window.location.href = `sms:0667078182?body=${encodeURIComponent(buildMessage())}`;
             });
 
             updateUI(false);
