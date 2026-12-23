@@ -58,7 +58,6 @@
         }
 
         /* ==================== TEXTURES & MOTIFS SUBTILS ==================== */
-        /* 1. Hero : Grille de points subtile + lueurs jaunes douces (#ffeb5b) */
         .hero-texture {
             background-color: #FFFFFF;
             background-image:
@@ -68,7 +67,6 @@
             background-size: 24px 24px, 100% 100%, 100% 100%;
         }
 
-        /* 2. Section Tarifs : Fond #F7F7F8 avec fines diagonales */
         .tarifs-texture {
             background-color: #F7F7F8;
             background-image: repeating-linear-gradient(
@@ -80,7 +78,6 @@
             );
         }
 
-        /* 3. Section Demande de RDV (#reserver) : Fond texturé (#F7F7F8, #ffeb5b, #171717) */
         .booking-texture {
             background-color: #F7F7F8;
             background-image:
@@ -95,20 +92,17 @@
             background-size: 22px 22px, 100% 100%;
         }
 
-        /* 4. Carte récapitulative claire : fond uni #F7F7F8 + ombre douce */
         .summary-card {
             background-color: #F7F7F8;
             box-shadow: 0 12px 28px rgba(23, 23, 23, 0.09);
         }
 
-        /* 5. Bandeau tarifs clair texturé (Pack Clean) */
         .clean-price-texture {
             background-color: #F7F7F8;
             background-image: radial-gradient(rgba(23, 23, 23, 0.065) 1px, transparent 1px);
             background-size: 14px 14px;
         }
 
-        /* 5 bis. Section À propos : Fond blanc avec texture de points et lueurs gris foncé */
         .about-texture {
             background-color: #FFFFFF;
             background-image:
@@ -118,7 +112,6 @@
             background-size: 22px 22px, 100% 100%, 100% 100%;
         }
 
-        /* 6. Footer en gris anthracite rayé (#2B2B2E) */
         .footer-striped {
             background-color: #2B2B2E;
             background-image: repeating-linear-gradient(
@@ -162,7 +155,6 @@
             border-color: #171717;
         }
 
-        /* Champs de formulaire sobres */
         .form-input {
             background-color: #FFFFFF;
             border: 1px solid #E5E5E7;
@@ -177,7 +169,6 @@
         }
 
         /* ==================== ANIMATIONS FLUIDES & PRO ==================== */
-        /* 1. Barre de progression de lecture fine en haut du header */
         #scroll-progress {
             position: fixed;
             top: 0;
@@ -190,7 +181,6 @@
             pointer-events: none;
         }
 
-        /* 2. Apparition au défilement (IntersectionObserver) */
         .reveal {
             opacity: 0;
             transform: translateY(22px);
@@ -208,7 +198,6 @@
         .reveal-delay-2 { transition-delay: 160ms; }
         .reveal-delay-3 { transition-delay: 240ms; }
 
-        /* 3. Micro-interactions tactiles sur les boutons */
         .btn-press {
             transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
                         background-color 0.2s ease,
@@ -221,7 +210,6 @@
             transform: scale(0.96);
         }
 
-        /* 4. Élévation douce des cartes de prestations au survol */
         .card-lift {
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
                         box-shadow 0.28s ease,
@@ -233,7 +221,6 @@
             box-shadow: 0 22px 44px rgba(23, 23, 23, 0.14);
         }
 
-        /* 5. Animation pop/pulse subtile du prix total */
         @keyframes pricePop {
             0%   { transform: scale(1); }
             45%  { transform: scale(1.12); color: #16A34A; }
@@ -245,7 +232,6 @@
             animation: pricePop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* 6. Rotation ultra-légère des rayons sunburst derrière le Pack Clean */
         @keyframes sunburstSpin {
             0%   { transform: rotate(0deg) scale(1); opacity: 0.42; }
             50%  { transform: rotate(8deg) scale(1.04); opacity: 0.62; }
@@ -257,7 +243,6 @@
             animation: sunburstSpin 9s ease-in-out infinite;
         }
 
-        /* 7. Ouverture / fermeture fluide de la modale */
         #confirm-modal {
             opacity: 0;
             pointer-events: none;
@@ -289,32 +274,6 @@
                 transform: none !important;
             }
         }
-
-        /* 8. Style personnalisé du bouton pop-up Google Agenda */
-        .gcal-btn-wrap .qxCTlb {
-            background-color: rgba(23, 23, 23, 0.06) !important;
-            border: 1.5px solid rgba(23, 23, 23, 0.28) !important;
-            color: #171717 !important;
-            font-family: 'Plus Jakarta Sans', sans-serif !important;
-            font-size: 0.875rem !important;
-            font-weight: 600 !important;
-            border-radius: 0.5rem !important;
-            padding: 0.65rem 1.15rem !important;
-            box-shadow: none !important;
-            transition: all 0.2s ease !important;
-        }
-
-        .gcal-btn-wrap .qxCTlb:hover {
-            background-color: #171717 !important;
-            border-color: #171717 !important;
-            color: #FFFFFF !important;
-        }
-
-        /* Fond blanc opaque pour la pop-up Google Agenda */
-        iframe[src*="calendar.google.com/calendar/appointments"] {
-            background-color: #FFFFFF !important;
-            border-radius: 16px !important;
-        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-brand-yellow selection:text-charcoal">
@@ -326,7 +285,6 @@
     <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-surface-border">
         <div class="max-w-5xl mx-auto px-5 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                <!-- Logo SVG fidèle à 1.png (sans trait blanc sur le N) -->
                 <svg class="w-9 h-9 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Looks New">
                     <path d="M12 12H30V38H44V52H12V12Z" fill="#ffeb5b"/>
                     <rect x="12" y="58" width="32" height="10" rx="5" fill="#171717"/>
@@ -339,7 +297,6 @@
                 </span>
             </a>
 
-            <!-- Navigation -->
             <nav class="flex items-center gap-4 sm:gap-7">
                 <a href="#prestations" class="hidden sm:inline-block text-sm font-medium text-charcoal-muted hover:text-charcoal transition-colors">
                     Prestations
@@ -361,13 +318,11 @@
         <!-- ==================== 2. SECTION HERO ==================== -->
         <section class="relative hero-texture pt-20 sm:pt-28 pb-24 sm:pb-32 overflow-hidden">
             <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 text-center">
-                <!-- Badge -->
                 <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-surface-border shadow-xs text-xs font-semibold text-charcoal mb-8">
                     <span class="w-2 h-2 rounded-full bg-brand-yellow ring-1 ring-charcoal/20"></span>
                     Sud-est de Toulouse • À domicile
                 </div>
 
-                <!-- Titre H1 -->
                 <h1 class="reveal reveal-delay-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-charcoal leading-[1.1] mb-6">
                     Lavage automobile
                     <span class="relative inline-block">
@@ -377,12 +332,10 @@
                     à domicile.
                 </h1>
 
-                <!-- Sous-titre -->
                 <p class="reveal reveal-delay-2 text-base sm:text-lg text-charcoal-muted max-w-xl mx-auto leading-relaxed mb-10">
                     Deux formules claires, des tarifs selon votre véhicule, et un paiement uniquement après la prestation.
                 </p>
 
-                <!-- 3 points clés compacts -->
                 <div class="reveal reveal-delay-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm font-medium text-charcoal">
                     <span class="inline-flex items-center gap-2">
                         <svg class="w-4 h-4 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -407,7 +360,6 @@
                 </div>
             </div>
 
-            <!-- Vague SVG organique en bas du Hero vers #F7F7F8 -->
             <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
                 <svg class="relative block w-full h-10 sm:h-16" viewBox="0 0 1440 80" preserveAspectRatio="none">
                     <path d="M0,48 C280,10 560,82 900,36 C1150,2 1320,24 1440,42 L1440,80 L0,80 Z" fill="rgba(255, 235, 91, 0.35)"></path>
@@ -429,9 +381,7 @@
                     </p>
                 </div>
 
-                <!-- 2 cartes côte à côte -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-
                     <!-- Carte 1 : Pack Essentiel -->
                     <article class="reveal reveal-delay-1 card-lift flex flex-col bg-white rounded-2xl border border-surface-border shadow-[0_14px_34px_rgba(23,23,23,0.09)] p-7 sm:p-9">
                         <div class="mb-6">
@@ -471,7 +421,6 @@
                             </li>
                         </ul>
 
-                        <!-- Bandeau tarifs intégré -->
                         <div class="mt-auto rounded-xl bg-surface-alt border border-charcoal/20 p-4 mb-6">
                             <div class="grid grid-cols-3 gap-2 text-center divide-x divide-charcoal/15">
                                 <div>
@@ -499,7 +448,6 @@
 
                     <!-- Carte 2 : Pack Clean -->
                     <article class="reveal reveal-delay-2 card-lift relative overflow-hidden flex flex-col bg-white rounded-2xl border border-surface-border shadow-[0_18px_45px_rgba(255,235,91,0.48),0_10px_28px_rgba(23,23,23,0.08)] p-7 sm:p-9">
-                        <!-- Motif rayons sunburst -->
                         <svg class="sunburst-anim absolute -top-6 -right-6 w-36 h-36 pointer-events-none opacity-45" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                             <g stroke="#ffeb5b" stroke-width="2" stroke-linecap="round">
                                 <line x1="80" y1="40" x2="80" y2="2"></line>
@@ -567,7 +515,6 @@
                             </li>
                         </ul>
 
-                        <!-- Bandeau tarifs intégré clair avec contour noir net -->
                         <div class="relative z-10 mt-auto rounded-xl clean-price-texture border-[1.5px] border-charcoal p-4 mb-6">
                             <div class="grid grid-cols-3 gap-2 text-center divide-x divide-charcoal/20">
                                 <div>
@@ -592,7 +539,6 @@
                             + Sélectionner le Pack Clean
                         </button>
                     </article>
-
                 </div>
 
                 <p class="reveal text-center text-xs text-charcoal-muted mt-7">
@@ -614,7 +560,6 @@
                     </p>
                 </div>
 
-                <!-- Bloc principal de présentation -->
                 <div class="reveal reveal-delay-1 bg-surface-alt border border-surface-border rounded-2xl p-7 sm:p-9 mb-6 sm:mb-8">
                     <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
                         <div class="w-12 h-12 rounded-xl bg-brand-yellow border border-charcoal/15 flex items-center justify-center shrink-0 text-xl" aria-hidden="true">
@@ -634,9 +579,7 @@
                     </div>
                 </div>
 
-                <!-- Grille de 2 cartes d'informations clés -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                    <!-- Carte 1 : Seule condition nécessaire -->
                     <div class="reveal reveal-delay-1 card-lift bg-white border border-surface-border rounded-2xl p-6 shadow-xs">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="w-9 h-9 rounded-lg bg-brand-yellow/35 border border-brand-yellow flex items-center justify-center text-base" aria-hidden="true">🔌</span>
@@ -647,7 +590,6 @@
                         </p>
                     </div>
 
-                    <!-- Carte 2 : Zone d'intervention & Véhicules spéciaux -->
                     <div class="reveal reveal-delay-2 card-lift bg-white border border-surface-border rounded-2xl p-6 shadow-xs">
                         <div class="flex items-center gap-3 mb-3">
                             <span class="w-9 h-9 rounded-lg bg-surface-alt border border-surface-border flex items-center justify-center text-base" aria-hidden="true">📍</span>
@@ -668,13 +610,11 @@
 
         <!-- ==================== 4. CONFIGURATEUR / RÉSERVATION ==================== -->
         <section id="reserver" class="relative booking-texture py-16 sm:py-24 px-5 sm:px-6 overflow-hidden">
-            <!-- Formes géométriques colorées franches (#ffeb5b & #171717) -->
             <div class="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-brand-yellow/45 pointer-events-none" aria-hidden="true"></div>
             <div class="absolute top-12 right-12 w-32 h-32 rounded-full border-2 border-charcoal/15 pointer-events-none hidden sm:block" aria-hidden="true"></div>
             <div class="absolute -bottom-28 -left-24 w-80 sm:w-[26rem] h-80 sm:h-[26rem] rounded-full bg-brand-yellow/35 pointer-events-none" aria-hidden="true"></div>
             <div class="absolute bottom-16 left-10 w-24 h-24 rounded-full border-[1.5px] border-charcoal/20 pointer-events-none hidden sm:block" aria-hidden="true"></div>
 
-            <!-- Vague jaune subtile en fond inférieur -->
             <svg class="absolute bottom-0 left-0 right-0 w-full h-24 sm:h-32 pointer-events-none opacity-65" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M0,76 C360,18 720,122 1080,52 C1260,18 1360,34 1440,56 L1440,120 L0,120 Z" fill="rgba(255, 235, 91, 0.35)"></path>
             </svg>
@@ -694,7 +634,6 @@
                 </div>
 
                 <form id="booking-form" class="reveal reveal-delay-1 relative bg-white rounded-2xl border border-surface-border shadow-[0_20px_50px_rgba(23,23,23,0.14)] p-6 sm:p-10 space-y-8">
-                    <!-- Coin jaune décoratif net -->
                     <div class="absolute top-0 right-0 w-16 h-16 overflow-hidden rounded-tr-2xl pointer-events-none">
                         <div class="absolute top-0 right-0 w-0 h-0 border-t-[40px] border-t-brand-yellow border-l-[40px] border-l-transparent"></div>
                     </div>
@@ -785,7 +724,7 @@
                         </p>
                     </div>
 
-                    <!-- Bandeau récapitulatif en direct (fond uni #F7F7F8 sans quadrillage) -->
+                    <!-- Bandeau récapitulatif en direct -->
                     <div class="summary-card rounded-xl text-charcoal p-5 sm:p-6 border-[1.5px] border-charcoal flex flex-col gap-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="space-y-1.5">
@@ -811,49 +750,101 @@
                         </div>
                     </div>
 
-                    <!-- Formulaire compact -->
-                    <div class="pt-2">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-xl bg-surface-alt border border-surface-border">
+                    <!-- Formulaire complet + Calendrier Google Agenda intégré -->
+                    <div class="pt-2 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <h3 class="text-sm font-bold text-charcoal mb-1">
-                                    Prêt à réserver votre créneau ?
-                                </h3>
-                                <p class="text-xs text-charcoal-muted leading-relaxed">
-                                    Choisissez votre date et renseignez vos coordonnées directement sur Google Agenda en temps réel.
-                                </p>
+                                <label for="client-name" class="block text-xs font-bold text-charcoal mb-1.5">
+                                    Nom / Prénom <span class="text-action-red">*</span>
+                                </label>
+                                <input id="client-name" name="name" type="text" required placeholder="Camille Martin" class="form-input w-full px-4 py-3 rounded-lg text-sm">
                             </div>
-                            <div class="shrink-0 gcal-btn-wrap" id="gcal-btn-container">
-                                <!-- Début de la planification des rendez-vous dans Google Agenda -->
-                                <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
-                                <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
-                                <script>
-                                    (function() {
-                                        var target = document.currentScript;
-                                        window.addEventListener('load', function() {
-                                            calendar.schedulingButton.load({
-                                                url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3FjTXF_xqC-JeLuzrAIXGnF250OxrEwbfneaCqccZwHt6k4bD4iKYUCi9ENMGXXIJeWFhdIevy?gv=true',
-                                                color: '#171717',
-                                                label: 'Prendre rendez-vous',
-                                                target,
-                                            });
-                                        });
-                                    })();
-                                </script>
-                                <!-- fin de la planification des rendez-vous dans l'agenda Google -->
+                            <div>
+                                <label for="client-phone" class="block text-xs font-bold text-charcoal mb-1.5">
+                                    Téléphone <span class="text-action-red">*</span>
+                                </label>
+                                <input id="client-phone" name="phone" type="tel" required placeholder="06 12 34 56 78" class="form-input w-full px-4 py-3 rounded-lg text-sm">
                             </div>
                         </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="client-address" class="block text-xs font-bold text-charcoal mb-1.5">
+                                    Commune / Adresse (sud-est de Toulouse) <span class="text-action-red">*</span>
+                                </label>
+                                <input id="client-address" name="address" type="text" required placeholder="Escalquens, Labège, Castanet..." class="form-input w-full px-4 py-3 rounded-lg text-sm">
+                            </div>
+                            <div>
+                                <label for="client-car" class="block text-xs font-bold text-charcoal mb-1.5">
+                                    Modèle du véhicule <span class="text-action-red">*</span>
+                                </label>
+                                <input id="client-car" name="car" type="text" required placeholder="Peugeot 208, Renault Clio..." class="form-input w-full px-4 py-3 rounded-lg text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Calendrier Google Agenda intégré -->
+                        <div class="space-y-2 pt-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="block text-xs font-bold text-charcoal">
+                                    Date / Créneau souhaité <span class="text-action-red">*</span>
+                                </label>
+                                <a href="https://calendar.app.google/BNj9JpBdgLdVznj5A" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-charcoal-muted underline hover:text-charcoal transition-colors">
+                                    Ouvrir l'agenda dans un nouvel onglet ↗
+                                </a>
+                            </div>
+                            <p class="text-[11px] text-charcoal-muted">
+                                Choisissez directement votre créneau disponible ci-dessous (prénom &amp; e-mail demandés par Google Agenda).
+                            </p>
+                            <div class="w-full min-h-[600px] rounded-xl overflow-hidden border border-surface-border bg-white shadow-xs">
+                                <!-- Google Calendar Appointment Scheduling begin -->
+                                <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3FjTXF_xqC-JeLuzrAIXGnF250OxrEwbfneaCqccZwHt6k4bD4iKYUCi9ENMGXXIJeWFhdIevy?gv=true" style="border: 0; display: block; width: 100%; height: 600px; background: #ffffff;" width="100%" height="600" frameborder="0" title="Planifier un rendez-vous Looks New"></iframe>
+                                <!-- end Google Calendar Appointment Scheduling -->
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="client-notes" class="block text-xs font-bold text-charcoal mb-1.5">
+                                Remarques (optionnel)
+                            </label>
+                            <textarea id="client-notes" name="notes" rows="3" placeholder="Précisions utiles (accès, stationnement, taches particulières...)" class="form-input w-full px-4 py-3 rounded-lg text-sm resize-none"></textarea>
+                        </div>
+
+                        <button id="submit-btn" type="submit" class="btn-press w-full py-3.5 px-6 rounded-lg border-[1.5px] border-action-greenBorder bg-action-greenBg text-action-greenDark text-sm font-semibold hover:bg-action-green hover:text-white hover:border-action-green">
+                            Valider ma demande
+                        </button>
                     </div>
                 </form>
             </div>
         </section>
     </main>
 
+    <!-- Modale de confirmation -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-xs flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="modal-panel bg-white rounded-2xl border border-surface-border shadow-2xl max-w-md w-full p-6 sm:p-8 text-center space-y-5">
+            <div class="w-12 h-12 rounded-full bg-action-greenBg border border-action-greenBorder text-action-greenDark flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <div>
+                <h3 id="confirm-modal-title" class="text-xl font-extrabold text-charcoal mb-2">
+                    Demande prête !
+                </h3>
+                <p id="confirm-modal-text" class="text-sm text-charcoal-muted leading-relaxed">
+                    Merci pour votre demande. Vérifiez que votre créneau est bien réservé dans le calendrier Google Agenda ci-dessus.
+                </p>
+            </div>
+            <button type="button" onclick="closeConfirmModal()" class="btn-press w-full py-3 px-5 rounded-lg bg-charcoal text-white text-sm font-semibold hover:bg-charcoal-light">
+                Fermer
+            </button>
+        </div>
+    </div>
+
     <!-- ==================== 5. FOOTER EN NOIR RAYÉ ==================== -->
     <footer class="reveal footer-striped text-white border-t-[2px] border-brand-yellow py-12 px-5 sm:px-6">
         <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div class="space-y-2">
                 <div class="flex items-center gap-2.5">
-                    <!-- Logo SVG monochrome blanc fidèle à 4.png (sans trait blanc sur le N) -->
                     <svg class="w-7 h-7 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Looks New">
                         <path d="M12 12H30V38H44V52H12V12Z" fill="#FFFFFF"/>
                         <rect x="14" y="60" width="28" height="6" rx="3" stroke="#FFFFFF" stroke-width="4" fill="none"/>
@@ -904,6 +895,12 @@
             clean: 'Pack Clean'
         };
 
+        const SUPPLEMENT_LABELS = {
+            poils: "Poils d'animaux",
+            liquide: 'Liquide / vomi',
+            boue: 'Boue / terre'
+        };
+
         const state = {
             size: 'moyenne',
             pack: 'clean',
@@ -911,6 +908,18 @@
         };
 
         let lastPrice = 80;
+
+        function openConfirmModal(message) {
+            const modal = document.getElementById('confirm-modal');
+            const text = document.getElementById('confirm-modal-text');
+            if (message && text) text.textContent = message;
+            if (modal) modal.classList.add('is-open');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.remove('is-open');
+        }
 
         function animatePrice() {
             const el = document.getElementById('recap-price');
@@ -955,7 +964,6 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            // Barre de progression de lecture
             const progressBar = document.getElementById('scroll-progress');
             const updateScrollProgress = () => {
                 const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -966,7 +974,6 @@
             window.addEventListener('scroll', updateScrollProgress, { passive: true });
             updateScrollProgress();
 
-            // Révélation progressive au défilement (IntersectionObserver)
             const revealEls = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
                 const observer = new IntersectionObserver((entries, obs) => {
@@ -983,7 +990,6 @@
                 revealEls.forEach(el => el.classList.add('is-visible'));
             }
 
-            // Sélection taille du véhicule
             document.querySelectorAll('#size-group .selector-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.size = btn.dataset.size;
@@ -991,7 +997,6 @@
                 });
             });
 
-            // Sélection formule
             document.querySelectorAll('#pack-group .selector-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     state.pack = btn.dataset.pack;
@@ -999,7 +1004,6 @@
                 });
             });
 
-            // Sélection supplément (optionnel)
             document.querySelectorAll('#supplement-group .selector-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const key = btn.dataset.supplement;
@@ -1012,9 +1016,50 @@
                 });
             });
 
-            // Empêche la soumission accidentelle du formulaire
+            const modal = document.getElementById('confirm-modal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeConfirmModal();
+                });
+            }
+
             document.getElementById('booking-form').addEventListener('submit', (e) => {
                 e.preventDefault();
+
+                const name = document.getElementById('client-name').value.trim();
+                const phone = document.getElementById('client-phone').value.trim();
+                const address = document.getElementById('client-address').value.trim();
+                const car = document.getElementById('client-car').value.trim();
+                const notes = document.getElementById('client-notes').value.trim();
+
+                const sizeInfo = PRICING[state.size];
+                const current = sizeInfo[state.pack];
+                const supText = state.supplements.length
+                    ? state.supplements.map(k => SUPPLEMENT_LABELS[k]).join(', ')
+                    : 'Aucun';
+
+                const subject = encodeURIComponent(`Demande Looks New — ${PACK_NAMES[state.pack]} (${name})`);
+                const body = encodeURIComponent(
+                    `Bonjour Louka,\n\n` +
+                    `Voici ma demande de rendez-vous Looks New :\n` +
+                    `• Formule : ${PACK_NAMES[state.pack]}\n` +
+                    `• Taille : ${sizeInfo.label}\n` +
+                    `• Supplément(s) signalé(s) : ${supText}\n` +
+                    `• Total estimé : ${current.price} € (${current.duration})\n\n` +
+                    `Coordonnées :\n` +
+                    `• Nom : ${name}\n` +
+                    `• Téléphone : ${phone}\n` +
+                    `• Commune / Adresse : ${address}\n` +
+                    `• Véhicule : ${car}\n` +
+                    (notes ? `• Remarques : ${notes}\n` : '') +
+                    `\nJ'ai bien sélectionné mon créneau dans le calendrier Google Agenda.`
+                );
+
+                window.location.href = `mailto:looksnew.pro@gmail.com?subject=${subject}&body=${body}`;
+
+                openConfirmModal(
+                    `Merci ${name} ! Votre récapitulatif (${PACK_NAMES[state.pack]}, ${sizeInfo.short}, ${current.price} € estimé) est prêt à être envoyé par e-mail.`
+                );
             });
 
             updateUI(false);
