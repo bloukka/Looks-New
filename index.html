@@ -274,6 +274,17 @@
                 transform: none !important;
             }
         }
+
+        /* Mise à l'échelle proportionnelle de Cal.com pour garder la vue 3 colonnes */
+        .cal-scale-viewport {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        .cal-scale-inner {
+            transform-origin: top left;
+            width: 100%;
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-brand-yellow selection:text-charcoal">
@@ -619,7 +630,7 @@
                 <path d="M0,76 C360,18 720,122 1080,52 C1260,18 1360,34 1440,56 L1440,120 L0,120 Z" fill="rgba(255, 235, 91, 0.35)"></path>
             </svg>
 
-            <div class="relative z-10 max-w-3xl mx-auto">
+            <div class="relative z-10 max-w-5xl mx-auto">
                 <div class="reveal text-center mb-10">
                     <span class="inline-block w-12 h-1.5 rounded-full bg-brand-yellow border border-charcoal/15 mb-4"></span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-charcoal mb-3">
@@ -724,7 +735,7 @@
                         </p>
                     </div>
 
-                    <!-- Bandeau récapitulatif en direct -->
+                    <!-- Bandeau récapitulatif en direct (fond uni #F7F7F8) -->
                     <div class="summary-card rounded-xl text-charcoal p-5 sm:p-6 border-[1.5px] border-charcoal flex flex-col gap-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="space-y-1.5">
@@ -750,7 +761,7 @@
                         </div>
                     </div>
 
-                    <!-- Formulaire complet + Calendrier Google Agenda intégré -->
+                    <!-- Formulaire compact + Calendrier Cal.com intégré -->
                     <div class="pt-2 space-y-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -770,7 +781,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="client-address" class="block text-xs font-bold text-charcoal mb-1.5">
-                                    Commune / Adresse (sud-est de Toulouse) <span class="text-action-red">*</span>
+                                    Commune / Adresse <span class="text-action-red">*</span>
                                 </label>
                                 <input id="client-address" name="address" type="text" required placeholder="Escalquens, Labège, Castanet..." class="form-input w-full px-4 py-3 rounded-lg text-sm">
                             </div>
@@ -782,26 +793,6 @@
                             </div>
                         </div>
 
-                        <!-- Calendrier Google Agenda intégré -->
-                        <div class="space-y-2 pt-1">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <label class="block text-xs font-bold text-charcoal">
-                                    Date / Créneau souhaité <span class="text-action-red">*</span>
-                                </label>
-                                <a href="https://calendar.app.google/BNj9JpBdgLdVznj5A" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-charcoal-muted underline hover:text-charcoal transition-colors">
-                                    Ouvrir l'agenda dans un nouvel onglet ↗
-                                </a>
-                            </div>
-                            <p class="text-[11px] text-charcoal-muted">
-                                Choisissez directement votre créneau disponible ci-dessous (prénom &amp; e-mail demandés par Google Agenda).
-                            </p>
-                            <div class="w-full min-h-[600px] rounded-xl overflow-hidden border border-surface-border bg-white shadow-xs">
-                                <!-- Google Calendar Appointment Scheduling begin -->
-                                <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3FjTXF_xqC-JeLuzrAIXGnF250OxrEwbfneaCqccZwHt6k4bD4iKYUCi9ENMGXXIJeWFhdIevy?gv=true" style="border: 0; display: block; width: 100%; height: 600px; background: #ffffff;" width="100%" height="600" frameborder="0" title="Planifier un rendez-vous Looks New"></iframe>
-                                <!-- end Google Calendar Appointment Scheduling -->
-                            </div>
-                        </div>
-
                         <div>
                             <label for="client-notes" class="block text-xs font-bold text-charcoal mb-1.5">
                                 Remarques (optionnel)
@@ -809,9 +800,44 @@
                             <textarea id="client-notes" name="notes" rows="3" placeholder="Précisions utiles (accès, stationnement, taches particulières...)" class="form-input w-full px-4 py-3 rounded-lg text-sm resize-none"></textarea>
                         </div>
 
-                        <button id="submit-btn" type="submit" class="btn-press w-full py-3.5 px-6 rounded-lg border-[1.5px] border-action-greenBorder bg-action-greenBg text-action-greenDark text-sm font-semibold hover:bg-action-green hover:text-white hover:border-action-green">
-                            Valider ma demande
-                        </button>
+                        <!-- Calendrier Cal.com intégré en pleine largeur (vue 3 colonnes proportionnelle) -->
+                        <div class="pt-4 pb-2 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="block text-xs font-bold text-charcoal">
+                                    Date / Créneau souhaité <span class="text-action-red">*</span>
+                                </label>
+                                <a href="https://cal.com/louka-baudichet-ew6dgn/lavage-interieur" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-charcoal-muted hover:text-charcoal underline">
+                                    Ouvrir l'agenda dans un nouvel onglet ↗
+                                </a>
+                            </div>
+                            <div id="cal-scale-viewport" class="cal-scale-viewport rounded-xl bg-white overflow-hidden">
+                                <div id="cal-scale-inner" class="cal-scale-inner">
+                                    <!-- Cal inline embed code begins -->
+                                    <div style="width:100%;min-height:500px;overflow:hidden" id="my-cal-inline-lavage-interieur"></div>
+                                    <script type="text/javascript">
+                                      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+                                      Cal("init", "lavage-interieur", {origin:"https://app.cal.com"});
+                                      Cal.config = Cal.config || {};
+                                      Cal.config.forwardQueryParams = true;
+
+                                      Cal.ns["lavage-interieur"]("inline", {
+                                        elementOrSelector:"#my-cal-inline-lavage-interieur",
+                                        config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+                                        calLink: "louka-baudichet-ew6dgn/lavage-interieur",
+                                      });
+
+                                      Cal.ns["lavage-interieur"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+                                    </script>
+                                    <!-- Cal inline embed code ends -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <button id="submit-btn" type="submit" class="btn-press w-full py-3.5 px-6 rounded-lg border-[1.5px] border-action-greenBorder bg-action-greenBg text-action-greenDark text-sm font-semibold hover:bg-action-green hover:text-white hover:border-action-green">
+                                Valider ma demande
+                            </button>
+                        </div>
                     </div>
                 </form>
             </div>
@@ -1063,6 +1089,28 @@
             });
 
             updateUI(false);
+
+            // Adapte proportionnellement Cal.com pour conserver le format 3 colonnes
+            const calViewport = document.getElementById('cal-scale-viewport');
+            const calInner = document.getElementById('cal-scale-inner');
+            function scaleCalEmbed() {
+                if (!calViewport || !calInner) return;
+                const availableWidth = calViewport.clientWidth;
+                const targetWidth = 1020; // Largeur minimale pour afficher les 3 colonnes Cal.com
+                const targetHeight = 490; // Hauteur alignée sur la ligne inférieure du cadre Cal.com
+                if (window.innerWidth >= 640 && availableWidth < targetWidth) {
+                    const scale = availableWidth / targetWidth;
+                    calInner.style.width = targetWidth + 'px';
+                    calInner.style.transform = `scale(${scale})`;
+                    calViewport.style.height = Math.round(targetHeight * scale) + 'px';
+                } else {
+                    calInner.style.width = '100%';
+                    calInner.style.transform = 'none';
+                    calViewport.style.height = 'auto';
+                }
+            }
+            scaleCalEmbed();
+            window.addEventListener('resize', scaleCalEmbed);
         });
     </script>
 </body>
