@@ -806,7 +806,7 @@
                                 <label class="block text-xs font-bold text-charcoal">
                                     Date / Créneau souhaité <span class="text-action-red">*</span>
                                 </label>
-                                <a href="https://cal.com/louka-baudichet-ew6dgn/lavage-interieur" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-charcoal-muted hover:text-charcoal underline">
+                                <a href="https://cal.com/loukabaudichet/lavage-interieur" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-charcoal-muted hover:text-charcoal underline">
                                     Ouvrir l'agenda dans un nouvel onglet ↗
                                 </a>
                             </div>
@@ -823,7 +823,7 @@
                                       Cal.ns["lavage-interieur"]("inline", {
                                         elementOrSelector:"#my-cal-inline-lavage-interieur",
                                         config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
-                                        calLink: "louka-baudichet-ew6dgn/lavage-interieur",
+                                        calLink: "loukabaudichet/lavage-interieur",
                                       });
 
                                       Cal.ns["lavage-interieur"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
@@ -994,11 +994,12 @@
             }
             lastPrice = current.price;
 
-            if (typeof syncCalPrefill === 'function') {
+            if (hasUserInteracted && typeof syncCalPrefill === 'function') {
                 syncCalPrefill();
             }
         }
 
+        let hasUserInteracted = false;
         let calSyncTimer = null;
         function syncCalPrefill() {
             clearTimeout(calSyncTimer);
@@ -1034,14 +1035,17 @@
                     notes: summaryNotes
                 };
                 if (name) config.name = name;
-                if (address) config.location = JSON.stringify({ value: "userAddress", optionValue: address });
+
+                // Nettoie le conteneur avant de re-injecter pour éviter les erreurs 404 / doublons
+                const container = document.getElementById('my-cal-inline-lavage-interieur');
+                if (container) container.innerHTML = '';
 
                 Cal.ns["lavage-interieur"]("inline", {
                     elementOrSelector: "#my-cal-inline-lavage-interieur",
                     config: config,
-                    calLink: "louka-baudichet-ew6dgn/lavage-interieur",
+                    calLink: "loukabaudichet/lavage-interieur",
                 });
-            }, 600);
+            }, 800);
         }
 
         function choosePack(packKey) {
@@ -1079,6 +1083,7 @@
 
             document.querySelectorAll('#size-group .selector-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    hasUserInteracted = true;
                     state.size = btn.dataset.size;
                     updateUI(true);
                 });
@@ -1086,6 +1091,7 @@
 
             document.querySelectorAll('#pack-group .selector-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    hasUserInteracted = true;
                     state.pack = btn.dataset.pack;
                     updateUI(true);
                 });
@@ -1093,6 +1099,7 @@
 
             document.querySelectorAll('#supplement-group .selector-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
+                    hasUserInteracted = true;
                     const key = btn.dataset.supplement;
                     if (state.supplements.includes(key)) {
                         state.supplements = state.supplements.filter(item => item !== key);
@@ -1117,7 +1124,10 @@
             // Synchronise automatiquement les champs texte avec Cal.com
             ['client-name', 'client-phone', 'client-address', 'client-car', 'client-notes'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) el.addEventListener('input', syncCalPrefill);
+                if (el) el.addEventListener('input', () => {
+                    hasUserInteracted = true;
+                    syncCalPrefill();
+                });
             });
 
             updateUI(false);
