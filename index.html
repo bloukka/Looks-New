@@ -827,17 +827,29 @@
                                       });
 
                                       Cal.ns["lavage-interieur"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+
+                                      // Affiche la modale de confirmation automatiquement quand le créneau est validé dans Cal.com
+                                      Cal.ns["lavage-interieur"]("on", {
+                                        action: "bookingSuccessful",
+                                        callback: () => {
+                                          const nameInput = document.getElementById('client-name');
+                                          const name = nameInput ? nameInput.value.trim() : '';
+                                          const sizeInfo = PRICING[state.size];
+                                          const current = sizeInfo[state.pack];
+                                          openConfirmModal(
+                                            `Merci ${name ? name + ' ' : ''}! Votre rendez-vous (${PACK_NAMES[state.pack]}, ${sizeInfo.short}, ${current.price} € estimé) est bien confirmé sur Cal.com.`
+                                          );
+                                        }
+                                      });
                                     </script>
                                     <!-- Cal inline embed code ends -->
                                 </div>
                             </div>
                         </div>
 
-                        <div class="pt-4">
-                            <button id="submit-btn" type="submit" class="btn-press w-full py-3.5 px-6 rounded-lg border-[1.5px] border-action-greenBorder bg-action-greenBg text-action-greenDark text-sm font-semibold hover:bg-action-green hover:text-white hover:border-action-green">
-                                Valider ma demande
-                            </button>
-                        </div>
+                        <p class="text-center text-xs text-charcoal-muted pt-2">
+                            Une fois vos informations renseignées, sélectionnez votre date et votre heure ci-dessus pour valider votre rendez-vous.
+                        </p>
                     </div>
                 </form>
             </div>
@@ -981,6 +993,55 @@
                 animatePrice();
             }
             lastPrice = current.price;
+
+            if (typeof syncCalPrefill === 'function') {
+                syncCalPrefill();
+            }
+        }
+
+        let calSyncTimer = null;
+        function syncCalPrefill() {
+            clearTimeout(calSyncTimer);
+            calSyncTimer = setTimeout(() => {
+                if (!window.Cal || !Cal.ns || !Cal.ns["lavage-interieur"]) return;
+
+                const name = (document.getElementById('client-name')?.value || '').trim();
+                const phone = (document.getElementById('client-phone')?.value || '').trim();
+                const address = (document.getElementById('client-address')?.value || '').trim();
+                const car = (document.getElementById('client-car')?.value || '').trim();
+                const notes = (document.getElementById('client-notes')?.value || '').trim();
+
+                const sizeInfo = PRICING[state.size];
+                const current = sizeInfo[state.pack];
+                const supText = state.supplements.length
+                    ? state.supplements.map(k => SUPPLEMENT_LABELS[k]).join(', ')
+                    : 'Aucun';
+
+                const summaryNotes = [
+                    `Formule : ${PACK_NAMES[state.pack]}`,
+                    `Taille : ${sizeInfo.label}`,
+                    `Supplément(s) : ${supText}`,
+                    `Total estimé : ${current.price} € (${current.duration})`,
+                    phone ? `Téléphone : ${phone}` : '',
+                    address ? `Adresse : ${address}` : '',
+                    car ? `Véhicule : ${car}` : '',
+                    notes ? `Remarques : ${notes}` : ''
+                ].filter(Boolean).join('\n');
+
+                const config = {
+                    layout: "month_view",
+                    useSlotsViewOnSmallScreen: "true",
+                    notes: summaryNotes
+                };
+                if (name) config.name = name;
+                if (address) config.location = JSON.stringify({ value: "userAddress", optionValue: address });
+
+                Cal.ns["lavage-interieur"]("inline", {
+                    elementOrSelector: "#my-cal-inline-lavage-interieur",
+                    config: config,
+                    calLink: "louka-baudichet-ew6dgn/lavage-interieur",
+                });
+            }, 600);
         }
 
         function choosePack(packKey) {
@@ -1051,41 +1112,12 @@
 
             document.getElementById('booking-form').addEventListener('submit', (e) => {
                 e.preventDefault();
+            });
 
-                const name = document.getElementById('client-name').value.trim();
-                const phone = document.getElementById('client-phone').value.trim();
-                const address = document.getElementById('client-address').value.trim();
-                const car = document.getElementById('client-car').value.trim();
-                const notes = document.getElementById('client-notes').value.trim();
-
-                const sizeInfo = PRICING[state.size];
-                const current = sizeInfo[state.pack];
-                const supText = state.supplements.length
-                    ? state.supplements.map(k => SUPPLEMENT_LABELS[k]).join(', ')
-                    : 'Aucun';
-
-                const subject = encodeURIComponent(`Demande Looks New — ${PACK_NAMES[state.pack]} (${name})`);
-                const body = encodeURIComponent(
-                    `Bonjour Louka,\n\n` +
-                    `Voici ma demande de rendez-vous Looks New :\n` +
-                    `• Formule : ${PACK_NAMES[state.pack]}\n` +
-                    `• Taille : ${sizeInfo.label}\n` +
-                    `• Supplément(s) signalé(s) : ${supText}\n` +
-                    `• Total estimé : ${current.price} € (${current.duration})\n\n` +
-                    `Coordonnées :\n` +
-                    `• Nom : ${name}\n` +
-                    `• Téléphone : ${phone}\n` +
-                    `• Commune / Adresse : ${address}\n` +
-                    `• Véhicule : ${car}\n` +
-                    (notes ? `• Remarques : ${notes}\n` : '') +
-                    `\nJ'ai bien sélectionné mon créneau dans le calendrier Google Agenda.`
-                );
-
-                window.location.href = `mailto:looksnew.pro@gmail.com?subject=${subject}&body=${body}`;
-
-                openConfirmModal(
-                    `Merci ${name} ! Votre récapitulatif (${PACK_NAMES[state.pack]}, ${sizeInfo.short}, ${current.price} € estimé) est prêt à être envoyé par e-mail.`
-                );
+            // Synchronise automatiquement les champs texte avec Cal.com
+            ['client-name', 'client-phone', 'client-address', 'client-car', 'client-notes'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', syncCalPrefill);
             });
 
             updateUI(false);
