@@ -794,6 +794,13 @@
                         </div>
 
                         <div>
+                            <label for="client-email" class="block text-xs font-bold text-charcoal mb-1.5">
+                                Adresse e-mail <span class="text-action-red">*</span>
+                            </label>
+                            <input id="client-email" name="email" type="email" required placeholder="camille.martin@email.com" class="form-input w-full px-4 py-3 rounded-lg text-sm">
+                        </div>
+
+                        <div>
                             <label for="client-notes" class="block text-xs font-bold text-charcoal mb-1.5">
                                 Remarques (optionnel)
                             </label>
@@ -813,7 +820,7 @@
                             <div id="cal-scale-viewport" class="cal-scale-viewport rounded-xl bg-white overflow-hidden">
                                 <div id="cal-scale-inner" class="cal-scale-inner">
                                     <!-- Cal inline embed code begins -->
-                                    <div style="width:100%;min-height:500px;overflow:hidden" id="my-cal-inline-lavage-interieur"></div>
+                                    <div style="width:100%;min-height:700px;overflow:visible" id="my-cal-inline-lavage-interieur"></div>
                                     <script type="text/javascript">
                                       (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
                                       Cal("init", "lavage-interieur", {origin:"https://app.cal.com"});
@@ -1007,6 +1014,7 @@
                 if (!window.Cal || !Cal.ns || !Cal.ns["lavage-interieur"]) return;
 
                 const name = (document.getElementById('client-name')?.value || '').trim();
+                const email = (document.getElementById('client-email')?.value || '').trim();
                 const phone = (document.getElementById('client-phone')?.value || '').trim();
                 const address = (document.getElementById('client-address')?.value || '').trim();
                 const car = (document.getElementById('client-car')?.value || '').trim();
@@ -1023,6 +1031,7 @@
                     `Taille : ${sizeInfo.label}`,
                     `Supplément(s) : ${supText}`,
                     `Total estimé : ${current.price} € (${current.duration})`,
+                    email ? `E-mail : ${email}` : '',
                     phone ? `Téléphone : ${phone}` : '',
                     address ? `Adresse : ${address}` : '',
                     car ? `Véhicule : ${car}` : '',
@@ -1035,6 +1044,7 @@
                     notes: summaryNotes
                 };
                 if (name) config.name = name;
+                if (email) config.email = email;
 
                 // Nettoie le conteneur avant de re-injecter pour éviter les erreurs 404 / doublons
                 const container = document.getElementById('my-cal-inline-lavage-interieur');
@@ -1122,7 +1132,7 @@
             });
 
             // Synchronise automatiquement les champs texte avec Cal.com
-            ['client-name', 'client-phone', 'client-address', 'client-car', 'client-notes'].forEach(id => {
+            ['client-name', 'client-email', 'client-phone', 'client-address', 'client-car', 'client-notes'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.addEventListener('input', () => {
                     hasUserInteracted = true;
@@ -1139,7 +1149,7 @@
                 if (!calViewport || !calInner) return;
                 const availableWidth = calViewport.clientWidth;
                 const targetWidth = 1020; // Largeur minimale pour afficher les 3 colonnes Cal.com
-                const targetHeight = 490; // Hauteur alignée sur la ligne inférieure du cadre Cal.com
+                const targetHeight = 760; // Hauteur suffisante pour afficher le bouton Confirmer
                 if (window.innerWidth >= 640 && availableWidth < targetWidth) {
                     const scale = availableWidth / targetWidth;
                     calInner.style.width = targetWidth + 'px';
