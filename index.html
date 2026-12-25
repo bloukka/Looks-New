@@ -817,22 +817,16 @@
                                     Ouvrir l'agenda dans un nouvel onglet ↗
                                 </a>
                             </div>
-                            <div id="cal-scale-viewport" class="cal-scale-viewport rounded-xl bg-white overflow-hidden">
-                                <!-- Voile de verrouillage affiché tant que tous les champs obligatoires ne sont pas remplis -->
-                                <div id="cal-lock-overlay" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/80 backdrop-blur-[2px] p-6 text-center transition-opacity duration-200">
-                                    <div class="max-w-sm rounded-2xl bg-white border-[1.5px] border-charcoal shadow-lg p-6 space-y-2.5">
-                                        <div class="w-10 h-10 rounded-full bg-brand-yellow/40 border border-brand-yellow flex items-center justify-center mx-auto text-lg" aria-hidden="true">
-                                            🔒
-                                        </div>
-                                        <p class="text-sm font-extrabold text-charcoal">
-                                            Complétez vos informations pour débloquer le calendrier
-                                        </p>
-                                        <p id="cal-lock-missing" class="text-xs text-charcoal-muted leading-relaxed">
-                                            Veuillez renseigner votre nom, téléphone, adresse, modèle du véhicule et adresse e-mail ci-dessus.
-                                        </p>
-                                    </div>
+                            <!-- Bandeau discret affiché tant que tous les champs obligatoires ne sont pas remplis -->
+                            <div id="cal-lock-banner" class="flex items-start gap-3 rounded-xl bg-brand-yellow/25 border border-brand-yellow px-4 py-3 text-left">
+                                <span class="text-base leading-none mt-0.5" aria-hidden="true">🔒</span>
+                                <div class="text-xs leading-relaxed">
+                                    <p class="font-bold text-charcoal">Vous pouvez consulter les dates, puis complétez vos informations ci-dessus pour réserver.</p>
+                                    <p id="cal-lock-missing" class="text-charcoal-muted mt-0.5">Champs manquants : Nom / Prénom, Téléphone, Adresse, Modèle du véhicule, Adresse e-mail.</p>
                                 </div>
-                                <div id="cal-scale-inner" class="cal-scale-inner">
+                            </div>
+                            <div id="cal-scale-viewport" class="cal-scale-viewport rounded-xl bg-white overflow-hidden">
+                                <div id="cal-scale-inner" class="cal-scale-inner transition-opacity duration-200">
                                     <!-- Cal inline embed code begins -->
                                     <div style="width:100%;min-height:700px;overflow:visible" id="my-cal-inline-lavage-interieur"></div>
                                     <script type="text/javascript">
@@ -1024,9 +1018,10 @@
         }
 
         function updateCalLock() {
-            const overlay = document.getElementById('cal-lock-overlay');
+            const banner = document.getElementById('cal-lock-banner');
             const missingEl = document.getElementById('cal-lock-missing');
-            if (!overlay) return;
+            const calInner = document.getElementById('cal-scale-inner');
+            if (!calInner) return;
 
             const requiredFields = [
                 { id: 'client-name', label: 'Nom / Prénom' },
@@ -1049,15 +1044,17 @@
             const isComplete = missing.length === 0 && hasPackAndSize;
 
             if (isComplete) {
-                overlay.classList.add('opacity-0', 'pointer-events-none');
+                if (banner) banner.classList.add('hidden');
             } else {
-                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                if (banner) banner.classList.remove('hidden');
                 if (missingEl) {
                     missingEl.textContent = missing.length
-                        ? `Champs manquants : ${missing.join(', ')}.`
+                        ? `Champs manquants avant confirmation : ${missing.join(', ')}.`
                         : 'Veuillez sélectionner une taille et une formule.';
                 }
             }
+            // On laisse le calendrier 100 % interactif et visible pour naviguer librement
+            calInner.classList.remove('pointer-events-none', 'opacity-75');
         }
 
         let hasUserInteracted = false;
