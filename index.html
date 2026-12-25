@@ -818,6 +818,20 @@
                                 </a>
                             </div>
                             <div id="cal-scale-viewport" class="cal-scale-viewport rounded-xl bg-white overflow-hidden">
+                                <!-- Voile de verrouillage affiché tant que tous les champs obligatoires ne sont pas remplis -->
+                                <div id="cal-lock-overlay" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/80 backdrop-blur-[2px] p-6 text-center transition-opacity duration-200">
+                                    <div class="max-w-sm rounded-2xl bg-white border-[1.5px] border-charcoal shadow-lg p-6 space-y-2.5">
+                                        <div class="w-10 h-10 rounded-full bg-brand-yellow/40 border border-brand-yellow flex items-center justify-center mx-auto text-lg" aria-hidden="true">
+                                            🔒
+                                        </div>
+                                        <p class="text-sm font-extrabold text-charcoal">
+                                            Complétez vos informations pour débloquer le calendrier
+                                        </p>
+                                        <p id="cal-lock-missing" class="text-xs text-charcoal-muted leading-relaxed">
+                                            Veuillez renseigner votre nom, téléphone, adresse, modèle du véhicule et adresse e-mail ci-dessus.
+                                        </p>
+                                    </div>
+                                </div>
                                 <div id="cal-scale-inner" class="cal-scale-inner">
                                     <!-- Cal inline embed code begins -->
                                     <div style="width:100%;min-height:700px;overflow:visible" id="my-cal-inline-lavage-interieur"></div>
@@ -1004,6 +1018,46 @@
             if (hasUserInteracted && typeof syncCalPrefill === 'function') {
                 syncCalPrefill();
             }
+            if (typeof updateCalLock === 'function') {
+                updateCalLock();
+            }
+        }
+
+        function updateCalLock() {
+            const overlay = document.getElementById('cal-lock-overlay');
+            const missingEl = document.getElementById('cal-lock-missing');
+            if (!overlay) return;
+
+            const requiredFields = [
+                { id: 'client-name', label: 'Nom / Prénom' },
+                { id: 'client-phone', label: 'Téléphone' },
+                { id: 'client-address', label: 'Adresse' },
+                { id: 'client-car', label: 'Modèle du véhicule' },
+                { id: 'client-email', label: 'Adresse e-mail' }
+            ];
+
+            const missing = [];
+            requiredFields.forEach(f => {
+                const el = document.getElementById(f.id);
+                const val = el ? el.value.trim() : '';
+                if (!val || (f.id === 'client-email' && !val.includes('@'))) {
+                    missing.push(f.label);
+                }
+            });
+
+            const hasPackAndSize = Boolean(state.size && state.pack);
+            const isComplete = missing.length === 0 && hasPackAndSize;
+
+            if (isComplete) {
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                if (missingEl) {
+                    missingEl.textContent = missing.length
+                        ? `Champs manquants : ${missing.join(', ')}.`
+                        : 'Veuillez sélectionner une taille et une formule.';
+                }
+            }
         }
 
         let hasUserInteracted = false;
@@ -1136,13 +1190,13 @@
                 const el = document.getElementById(id);
                 if (el) el.addEventListener('input', () => {
                     hasUserInteracted = true;
+                    updateCalLock();
                     syncCalPrefill();
                 });
             });
 
             updateUI(false);
-
-            // Adapte proportionnellement Cal.com pour conserver le format 3 colonnes
+            updateCalLock();
             const calViewport = document.getElementById('cal-scale-viewport');
             const calInner = document.getElementById('cal-scale-inner');
             function scaleCalEmbed() {
@@ -1150,7 +1204,8 @@
                 const availableWidth = calViewport.clientWidth;
                 const targetWidth = 1020; // Largeur minimale pour afficher les 3 colonnes Cal.com
                 const targetHeight = 760; // Hauteur suffisante pour afficher le bouton Confirmer
-                if (window.innerWidth >= 640 && availableWidth < targetWidth) {
+
+                if (window.innerWidth >= 640 && availableWidth > 0 && availableWidth < targetWidth) {
                     const scale = availableWidth / targetWidth;
                     calInner.style.width = targetWidth + 'px';
                     calInner.style.transform = `scale(${scale})`;
@@ -1163,6 +1218,10 @@
             }
             scaleCalEmbed();
             window.addEventListener('resize', scaleCalEmbed);
+            if ('ResizeObserver' in window && calViewport) {
+                const ro = new ResizeObserver(() => scaleCalEmbed());
+                ro.observe(calViewport);
+            }
         });
     </script>
 </body>
